@@ -1,0 +1,196 @@
+:root {
+  --y: #f8b008;
+  --b: #4289fc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  font-family: "Trebuchet MS", sans-serif;
+}
+
+div#top-bar {
+  display: flex;
+  width: 100%;
+  height: 50px;
+  font-size: 0;
+}
+
+.top-bar {
+  display: inline-block;
+  height: 36px;
+  margin: 7px;
+  border: none;
+  border-radius: 18px;
+  padding: 0;
+  cursor: pointer;
+  transition-duration: 0.2s;
+  background-color: #ffffffaa;
+  box-shadow: 0 0 2px #000000;
+  font-size: 20pt;
+  font-family: Georgia, serif;
+}
+
+button.top-bar {
+  width: 36px;
+}
+
+div.top-bar {
+  width: fit-content;
+  padding: 2px 12px 0;
+}
+
+.top-bar:hover {
+  background-color: #ffffffff;
+}
+
+div#top-bar-home {
+  background-color: #000000;
+  width: 50%;
+  height: 50%;
+  margin: 25%;
+  clip-path: polygon(50% 0%, 100% 50%, 80% 50%, 80% 100%, 60% 100%, 60% 70%, 40% 70%, 40% 100%, 20% 100%, 20% 50%, 0% 50%);
+}
+
+div#top-bar-full {
+  background-color: #000000;
+  width: 50%;
+  height: 50%;
+  margin: 25%;
+  clip-path: polygon(0% 0%,0% 40%, 20% 40%, 20% 20%, 40% 20%, 40% 0%, 0% 0%, 0% 100%, 0% 60%, 20% 60%, 20% 80%, 40% 80%, 40% 100%, 0% 100%, 0% 0%, 100% 0%, 100% 40%, 80% 40%, 80% 20%, 60% 20%, 60% 0%, 100% 0%, 100% 100%, 60% 100%, 60% 80%, 80% 80%, 80% 60%, 100% 60%, 100% 0%);
+}
+
+div#top-bar-mouse {
+  background-color: #000000;
+  width: 50%;
+  height: 50%;
+  margin: 25%;
+  clip-path: polygon(20% 0, 100% 80%, 60% 80%, 60% 100%, 40% 100%, 40% 80%, 20% 80%);
+}
+
+div#game {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background-color: #c8f0f8;
+}
+
+div.game.block {
+  position: absolute;
+}
+
+div.game.block.city {
+  background-color: #b8d8e8;
+  border-radius: 0;
+}
+
+div.game.block.cityfront {
+  background-color: #282828;
+  border-radius: 0;
+  z-index: 999;
+}
+
+div.game.block.earth {
+  background-color: var(--b);
+  border-top: 10px solid #ffffff44;
+  border-radius: 5px;
+}
+
+div.game.block.wall {
+  background-color: var(--b);
+  border-radius: 0;
+}
+
+div.game.block.button.off {
+  background-color: var(--b);
+  border-top: 6.25px solid #ffffff44;
+  clip-path: polygon(25% 0,75% 0,100% 50%,100% 100%,0 100%,0 50%);
+}
+
+div.game.block.button.on {
+  background-color: var(--y);
+  border-top: 6.25px solid #ffffff44;
+  clip-path: polygon(25% 0,75% 0,100% 50%,100% 100%,0 100%,0 50%);
+}
+
+div.game.block.door {
+  border-radius: 0;
+}
+
+div.game.block.door.off {
+  background-color: var(--b);
+}
+
+div.game.block.door.on {
+  background-color: #ffffff44;
+}
+
+div.game.block.sign {
+  background-color: var(--y);
+  border-radius: 0;
+  padding-right: 5px;
+  clip-path: polygon(0 0,calc(100% - 12.5px) 0,100% 50%,calc(100% - 12.5px) 100%,0 100%)
+}
+
+div.arr {
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  margin-left: 5px;
+  margin-right: -5px;
+  margin-top: 5px;
+  background-color: #00000044;
+  clip-path: polygon(0 25%,50% 25%,50% 0,100% 50%,50% 100%,50% 75%,0 75%);
+}
+
+div.arr.up {
+  transform: rotate(270deg);
+}
+div.arr.left {
+  transform: rotate(180deg);
+}
+div.arr.down {
+  transform: rotate(90deg);
+}
+div.arr.right {
+  transform: rotate(0deg);
+}
+
+div.game.player.cont {
+  position: absolute;
+  /* Wid and hei done by JS */
+  /*outline: 1px solid black;*/
+}
+
+div.game.player.shadow {
+  position: absolute;
+  width: 40px;
+  margin-left: calc(-20px + 50%);
+  height: 10px;
+  border-radius: 100%;
+  background-color: #00000033;
+}
+
+div.game.player.joint {
+  position: absolute;
+  background-color: #000000;
+}
+
+div.game.player.head {
+  position: absolute;
+  background-color: #000000;
+}
