@@ -1,0 +1,94 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  background-color: #110055;
+  color: #ffffff;
+  font-family: monospace;
+  padding: 20px;
+}
+
+header {
+  border: 2px solid #ffffff44;
+  border-radius: 10px;
+  text-align: center;
+}
+
+h1 {
+  line-height: 50px;
+  font-size: 28pt;
+  color: #ffffff;
+}
+
+main {
+  margin: auto;
+  margin-top: 20px;
+  max-width: 500px;
+}
+
+main div.input {
+  position: sticky;
+  background-color: #110055;
+  top: 20px;
+  border-radius: 10px;
+  border: 2px dashed #ffffff44;
+  text-align: center;
+  height: fit-content;
+}
+
+main div.input input {
+  opacity: 1;
+  width: 100%;
+  color: #ffffff;
+  background-color: transparent;
+  text-align: center;
+  border: none;
+  font-family: Monaco, monospace;
+  font-size: 20pt;
+  line-height: 50px;
+}
+
+main div.input input:focus~small {
+  display: none;
+}
+
+main div.method {
+  display: flex;
+  flex-wrap: nowrap;
+}
+
+main div.step {
+  border-bottom: 2px solid #ffffff44;
+  margin: 5px 0;
+}
+
+small {
+  display: block;
+  color: #ffff00;
+  font-size: 10pt;
+}
+
+p {
+  font-size: 20pt;
+  text-align: center;
+}
+
+p.frac {
+  display: inline;
+  white-space: nowrap;
+  width: fit-content;
+  height: fit-content;
+  border: 1px dotted white;
+}
+
+p.num {
+  display: inline;
+  transform: translate(0, -10px);
+}
+
+p.denom {
+  display: inline;
+  transform: translate(0, 10px);
+}
