@@ -8,26 +8,26 @@ for (let i=0; i<OCTAVES; i++) {
   for (let j=0; j<7; j++) {
     if (BLACKS.includes(j)) { // If the white key gets a flat
       document.getElementById("octave-"+i).innerHTML +=
-      "<div id='key-"+i+"-"+(k+1)+"' class='white normal' onclick='select("+i+", "+(k+1)+")'></div>"
+      "<div id='key-"+i+"-"+(k+1)+"' class='white normal' onclick='clickme("+i+", "+(k+1)+")'></div>"
     	document.getElementById("key-"+i+"-"+(k+1)).innerHTML +=
-    	"<div id='key-"+i+"-"+(k)+"' class='black normal' onclick='select("+i+", "+(k)+")'></div>"
+    	"<div id='key-"+i+"-"+(k)+"' class='black normal' onclick='clickme("+i+", "+(k)+")'></div>"
       k+=2
     } else {
       document.getElementById("octave-"+i).innerHTML +=
-      "<div id='key-"+i+"-"+(k)+"' class='white normal' onclick='select("+i+", "+(k)+")'></div>"
+      "<div id='key-"+i+"-"+(k)+"' class='white normal' onclick='clickme("+i+", "+(k)+")'></div>"
       k++
     }
   }
 }
 
 function select(oct, not) {
-  if (document.querySelectorAll(".select")) {
-    document.querySelectorAll(".select").forEach((elem) => {
-      elem.classList.replace("select", "normal")
-    })
-  }
 	let key = document.getElementById("key-"+oct+"-"+not)
 	key.classList.replace("normal", "select")
+}
+
+function clickme(oct, not) {
+  normalAll()
+  select(oct, not)
 }
 
 function normalAll() {
@@ -54,10 +54,6 @@ function selectScale(oct, not, type="maj") {
   	newIndex = start+addition
     select(Math.floor(newIndex/12), newIndex%12)
   }
-}
-
-function click(n) {
-	console.log(" was clicked")
 }
 
 setInterval(function () {
