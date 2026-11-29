@@ -1,0 +1,115 @@
+:root {
+  --select: /*#d7bae8*/#bae0e8;
+  --selected: /*#d7bae8*/#e8e0ba;
+}
+
+h1 {
+  font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+  margin: 50px 5vw;
+}
+
+.skip {
+  position: absolute;
+  left: -10000px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  background-color: var(--select);
+  color: black;
+}
+
+.skip:focus {
+  position: static;
+  width: auto;
+  height: auto;
+}
+
+#main {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 90vw;
+  height: calc(10vw + 26px);
+  margin: calc(-5vw - 13px) -45vw;
+}
+
+h1 {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-size: 24pt;
+}
+
+#bar {
+  height: 24px;
+}
+
+button, input {
+  display: inline-block;
+  width: fit-content;
+  height: 20px;
+  margin: 0;
+  background-color: var(--select);
+  border-radius: 10px;
+  border: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+.piano {
+  display: flex;
+  margin: 0;
+  justify-content: space-evenly;
+  width: 100%;
+  height: calc(10vw);
+  background-color: white;
+  border-top: 1px solid black;
+  border-right: 1px solid black;
+  border-bottom: 1px solid black;
+}
+
+.octave {
+  flex-grow: 1;
+  display: flex;
+  justify-content: space-evenly;
+}
+
+.white {
+  flex-grow: 1;
+  border-left: 1px solid black;
+  /*box-shadow: 2px 0 #00000033;*/
+  cursor: pointer;
+}
+
+.black {
+  width: 70%;
+  height: 60%;
+  transform: translate(-50%, 0);
+  background-color: black;
+  border-radius: 0 0 20% 20%;
+  box-shadow: 2px 3px 2px #00000055;
+  border: 1px solid #000000;
+  border-top: none;
+  cursor: pointer;
+}
+
+.white:hover, .white:focus {
+  background-color: var(--select);
+  outline: none;
+}
+
+.black:hover, .black:focus {
+  background-color: var(--select);
+  outline: none;
+}
+
+.white:has(.black:hover).normal {
+  background-color: transparent;
+}
+
+.select {
+  background-color: var(--selected) !important;
+}
